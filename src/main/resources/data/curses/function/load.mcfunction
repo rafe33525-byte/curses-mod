@@ -23,6 +23,7 @@ scoreboard objectives add th_tick dummy
 scoreboard objectives add th_dirty dummy
 scoreboard objectives add th_t1 dummy
 scoreboard objectives add th_charge dummy
+scoreboard objectives add th_hold dummy
 scoreboard objectives add th_beamv dummy
 scoreboard objectives add th_deaths deathCount
 scoreboard objectives add th_leave minecraft.custom:minecraft.leave_game

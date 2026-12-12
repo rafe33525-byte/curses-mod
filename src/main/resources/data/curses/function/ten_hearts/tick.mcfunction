@@ -20,6 +20,8 @@ function curses:ten_hearts/recovery
 execute unless score @s th_allow matches 1.. run function curses:ten_hearts/heartbeat
 execute unless score @s th_allow matches 1.. run function curses:ten_hearts/expose
 # 4) Cursed Beam (right-click a stick)
+execute if entity @s[tag=curses_beam_hold] run scoreboard players set @s th_hold 4
+tag @s remove curses_beam_hold
 execute if entity @s[tag=curses_beam_request] run function curses:ten_hearts/beam_request
 execute if score @s th_charge matches 1.. run function curses:ten_hearts/beam_charge
 function curses:ten_hearts/bar_tick

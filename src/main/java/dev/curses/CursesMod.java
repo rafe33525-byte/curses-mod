@@ -15,17 +15,29 @@ public class CursesMod implements ModInitializer {
     public static final String ALLOW_HEAL_TAG = "curses_allow_heal";
     /** Added when the player right-clicks the air with an empty hand; the datapack starts the beam charge. */
     public static final String BEAM_REQUEST_TAG = "curses_beam_request";
+    /** Refreshed every tick while the player keeps holding right-click; the datapack cancels the charge when it stops. */
+    public static final String BEAM_HOLD_TAG = "curses_beam_hold";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     @Override
     public void onInitialize() {
         PayloadTypeRegistry.playC2S().register(BeamPayload.ID, BeamPayload.CODEC);
+        PayloadTypeRegistry.playC2S().register(BeamHoldPayload.ID, BeamHoldPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(BeamPayload.ID, (payload, context) -> {
             ServerPlayerEntity player = context.player();
             if (player.getCommandTags().contains(TEN_HEARTS_TAG)
                     && player.getMainHandStack().isEmpty()
                     && player.getOffHandStack().isEmpty()) {
                 player.addCommandTag(BEAM_REQUEST_TAG);
+                player.addCommandTag(BEAM_HOLD_TAG);
+            }
+        });
+        ServerPlayNetworking.registerGlobalReceiver(BeamHoldPayload.ID, (payload, context) -> {
+            ServerPlayerEntity player = context.player();
+            if (player.getCommandTags().contains(TEN_HEARTS_TAG)
+                    && player.getMainHandStack().isEmpty()
+                    && player.getOffHandStack().isEmpty()) {
+                player.addCommandTag(BEAM_HOLD_TAG);
             }
         });
         LOGGER.info("Curses mod loaded (Ten Hearts).");

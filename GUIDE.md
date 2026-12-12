@@ -135,11 +135,13 @@ Scoreboard names for Figura are the same as in the datapack README: `th_active`,
 ## Cursed Beam – how to use and test
 
 1. `/function curses:ten_hearts`
-2. Hold **nothing** in either hand (empty main hand and empty off hand), look at the air (not a block or mob), and **right-click**.
-3. A pink "Cursed Beam" bar fills for about 3 seconds, then a pink beam fires 30 blocks, deals 14 damage (7 hearts) and costs you 1 heart.
-4. Test on a mob: `/summon zombie ~ ~ ~5`, then aim at it.
-5. Heal test: after damage, wait 30 seconds. You should get back exactly **1** heart.
+2. Hold **nothing** in either hand, look at the air (not a block or mob), and **press and HOLD right-click**.
+3. A red "Cursed Beam" bar fills for about 3 seconds while you move slower. **If you let go before it is full, it cancels** (nothing is spent). If you keep holding until it is full, a red beam fires 30 blocks, deals 14 damage (7 hearts) and costs you 1 heart.
+4. To fire again you have to release and press again.
+5. Test on a mob: `/summon zombie ~ ~ ~5`, then aim at it.
+6. Heal test: after damage, wait 30 seconds. You should get back exactly **1** heart.
 
 **Important:** Minecraft sends nothing to the server when you right-click with an empty hand, so the mod now also has a small **client part**. Everyone who uses the beam must have this mod installed on their own game (singleplayer is automatic). On a server, the mod must be on the server **and** on the players who use the beam. Right-clicking a block, a mob or a chest with an empty hand does **not** fire the beam.
 
 - **1.0.4:** Beam is now **pink** and is fired with an **empty hand only** (the stick no longer works). The mod now has a client part for this.
+- **1.0.5:** Beam is now **red** (same red as the hearts). You must **hold** right-click for the whole 3 seconds and letting go cancels it. You move slower (Slowness I) while charging.
