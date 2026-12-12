@@ -136,7 +136,7 @@ Scoreboard names for Figura are the same as in the datapack README: `th_active`,
 
 1. `/function curses:ten_hearts`
 2. Hold **nothing** in either hand, look at the air (not a block or mob), and **press and HOLD right-click**.
-3. A red "Cursed Beam" bar fills for about 3 seconds while you move slower. **If you let go before it is full, it cancels** (nothing is spent). If you keep holding until it is full, a red beam fires 30 blocks, deals 14 damage (7 hearts) and costs you 1 heart.
+3. A red bar (no name) fills for **1.5 seconds** while you move slower. **If you let go before it is full, it cancels** (nothing is spent). If you keep holding until it is full, a salmon-pink beam fires 30 blocks, deals 14 damage (7 hearts) and costs you 1 heart.
 4. To fire again you have to release and press again.
 5. Test on a mob: `/summon zombie ~ ~ ~5`, then aim at it.
 6. Heal test: after damage, wait 30 seconds. You should get back exactly **1** heart.
@@ -145,3 +145,5 @@ Scoreboard names for Figura are the same as in the datapack README: `th_active`,
 
 - **1.0.4:** Beam is now **pink** and is fired with an **empty hand only** (the stick no longer works). The mod now has a client part for this.
 - **1.0.5:** Beam is now **red** (same red as the hearts). You must **hold** right-click for the whole 3 seconds and letting go cancels it. You move slower (Slowness I) while charging.
+- **1.0.6:** Charge time is now **1.5 seconds**. The charge bar has **no name**. The beam is a slightly more **salmon** red.
+- **1.0.7:** Beam colour changed to **salmon pink**.

@@ -3,8 +3,8 @@ tag @s remove curses_beam_request
 execute if score @s th_charge matches 1.. run return 0
 # needs more than 1 heart left, because the beam costs 1 heart
 execute if score @s th_cur matches ..200 run return run title @s actionbar {"text":"Not enough life for the Cursed Beam","color":"dark_red"}
-# 60 ticks = 3 seconds
-scoreboard players set @s th_charge 60
+# 30 ticks = 1.5 seconds
+scoreboard players set @s th_charge 30
 scoreboard players set @s th_hold 4
 effect give @s minecraft:slowness 1 0 true
 execute store result storage curses:ten_hearts beam.id int 1 run scoreboard players get @s th_id

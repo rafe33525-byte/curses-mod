@@ -1,6 +1,6 @@
 # Macro: needs "id"
-$bossbar add curses:beam_charge_$(id) {"text":"Cursed Beam","color":"#FF1313"}
-$bossbar set curses:beam_charge_$(id) max 60
+$bossbar add curses:beam_charge_$(id) {"text":""}
+$bossbar set curses:beam_charge_$(id) max 30
 $bossbar set curses:beam_charge_$(id) value 0
 $bossbar set curses:beam_charge_$(id) color red
 $bossbar set curses:beam_charge_$(id) style notched_6
