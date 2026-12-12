@@ -8,6 +8,7 @@ scoreboard players set @s th_allow 0
 tag @s remove curses_allow_heal
 scoreboard players set @s th_allowt 0
 scoreboard players set @s th_heartbeat 0
+scoreboard players set @s th_strength 0
 scoreboard players set @s th_deaths 0
 scoreboard players set @s th_tick 0
 scoreboard players set @s th_dirty 1

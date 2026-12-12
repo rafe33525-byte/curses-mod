@@ -82,8 +82,8 @@ If you see a **red X** instead, go to **Part 5**.
 5. Test the damage cap. Switch to **Survival** (`/gamemode survival`), then:
    - `/damage @s 1` → you should lose exactly **1 heart**.
    - `/damage @s 100` → you should lose exactly **1 heart** and stay alive.
-6. Wait 60 seconds without damage: you should get one heart back, and the bar fills as it goes.
-7. When you are below 5 hearts you should become fast and weak (Heartbeat).
+6. Wait 30 seconds without damage: you should get one heart back, and the bar fills as it goes.
+7. At 3 hearts or less you should become fast and weak. At 8 hearts or more you should get Strength.
 8. `/function curses:none` turns everything off again.
 
 If the game crashes at startup, find `.minecraft/logs/latest.log`, copy the part near the word `Exception` or `Mixin`, and paste it to me.
@@ -128,4 +128,5 @@ Scoreboard names for Figura are the same as in the datapack README: `th_active`,
 
 ## Change log
 
-- **1.0.1:** Healing is now blocked at the source for Ten Hearts players only (natural regeneration with full hunger, potions, golden apples). Only the curse's own 60-second heal works. Other players are not affected.
+- **1.0.1:** Healing is now blocked at the source for Ten Hearts players only (natural regeneration with full hunger, potions, golden apples). Only the curse's own 30-second heal works. Other players are not affected.
+- **1.0.2:** Healing takes **30 seconds** instead of 60. Speed II + Weakness I now start at **3 hearts or less**. **Strength I** is given at **8 hearts or more**. New scoreboard `th_strength` (1 = Strength active).
