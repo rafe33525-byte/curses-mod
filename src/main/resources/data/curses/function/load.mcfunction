@@ -32,6 +32,7 @@ scoreboard objectives add th_leave minecraft.custom:minecraft.leave_game
 scoreboard objectives add th_const dummy
 scoreboard players set #2 th_const 2
 scoreboard players set #3 th_const 3
+scoreboard players set #4 th_const 4
 scoreboard players set #6 th_const 6
 scoreboard players set #20 th_const 20
 scoreboard players set #100 th_const 100

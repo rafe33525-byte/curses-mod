@@ -150,3 +150,4 @@ Scoreboard names for Figura are the same as in the datapack README: `th_active`,
 - **1.0.8:** Healing now takes **15 seconds**. The healing bar and the beam charge bar are now **salmon pink** (the mod redraws Minecraft's *yellow* boss-bar colour, which vanilla doesn't use, so it applies automatically). The "Heart Recovery" title is salmon pink too.
 
 **About the bar colour:** it is drawn by me and not previewed in the game. If it looks too light, too dark or the edges look odd, tell me what to change. Any other mod or server that uses a *yellow* boss bar will show this pink instead.
+- **1.0.9:** **Hunger bar:** actions no longer use up hunger for Ten Hearts players, and the bar is topped up to full twice a second, so it stays full. The **healing bar** now looks exactly like the beam bar (no title, same segments, same salmon pink). A small salmon-pink **particle aura** surrounds Ten Hearts players.

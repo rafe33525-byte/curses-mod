@@ -16,6 +16,7 @@ scoreboard players set @s th_tick 0
 scoreboard players set @s th_dirty 1
 # Exactly 10 hearts
 attribute @s minecraft:max_health base set 20
+effect give @s minecraft:saturation 1 19 true
 function curses:ten_hearts/read_health
 function curses:ten_hearts/read_max
 scoreboard players operation @s th_last = @s th_cur
