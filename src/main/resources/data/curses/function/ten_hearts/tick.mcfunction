@@ -1,0 +1,22 @@
+# Runs every tick as and at each player who has Ten Hearts active.
+function curses:ten_hearts/read_health
+# Dead players: nothing to do until they respawn.
+execute if score @s th_cur matches ..0 run return 0
+execute if score @s th_deaths matches 1.. run function curses:ten_hearts/respawn
+function curses:ten_hearts/read_max
+
+# 1) Damage normalisation and healing block
+execute if score @s th_cur < @s th_last run function curses:ten_hearts/on_damage
+execute if score @s th_cur > @s th_last run function curses:ten_hearts/on_gain
+execute if score @s th_allow matches 1.. run function curses:ten_hearts/allow_tick
+scoreboard players operation @s th_last = @s th_cur
+
+# 2) Once-per-second upkeep (hunger, max-health check)
+scoreboard players add @s th_tick 1
+execute if score @s th_tick matches 20.. run function curses:ten_hearts/upkeep
+
+# 3) Recovery timer, Heartbeat, scoreboards, boss bar
+function curses:ten_hearts/recovery
+execute unless score @s th_allow matches 1.. run function curses:ten_hearts/heartbeat
+execute unless score @s th_allow matches 1.. run function curses:ten_hearts/expose
+function curses:ten_hearts/bar_tick

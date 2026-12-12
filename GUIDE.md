@@ -1,0 +1,116 @@
+# Curses Mod (Ten Hearts) – Step-by-Step Guide
+
+**Honest status:** I could not compile or run this mod. I checked the files by script and by reading them, and I used version numbers that I confirmed other working Fabric 1.21.4 projects use. The first build on GitHub might still fail. If it does, see **Part 5** and send me the error text. That is normal and usually a one-line fix.
+
+**What you get:** The mod contains everything from the datapack (all mechanics, boss bar, scoreboards, the same commands) **plus** a real damage cap. Every hit on a cursed player is changed to exactly 1 heart *before* health is taken. That means a huge hit no longer kills you from full health, which the datapack alone could not do.
+
+You do **not** need to know any code and you do **not** need Java on your own computer. GitHub builds the mod file for you on its own computers.
+
+---
+
+## Part 1 – Get ready to play with Fabric (about 5 minutes)
+
+Skip any step you already did.
+
+1. Install Fabric for 1.21.4: go to **fabricmc.net/use/installer**, download the installer, run it, choose **Minecraft version 1.21.4**, click **Install**. This adds a "fabric-loader-1.21.4" profile in the Minecraft Launcher.
+2. Download **Fabric API** for 1.21.4 (version **0.117.0 or newer**) from **modrinth.com/mod/fabric-api** (choose game version 1.21.4, loader Fabric).
+3. Put the Fabric API `.jar` file into your Minecraft **mods** folder.
+   - Open the Minecraft Launcher → Installations → hover the Fabric profile → click the folder icon → open the **mods** folder (create it if missing).
+   - Or on Windows press `Win + R`, type `%appdata%\.minecraft\mods`, press Enter.
+
+---
+
+## Part 2 – Put the project on GitHub (about 10 minutes)
+
+1. Go to **github.com** and click **Sign up**. Make a free account and confirm your email.
+2. Click the **+** at the top right → **New repository**.
+   - Repository name: `curses-mod`
+   - Choose **Public** (free and simplest).
+   - Do **not** tick "Add a README".
+   - Click **Create repository**.
+3. On your computer, **unzip** `CursesMod_1.21.4_source.zip`. You get a folder `curses-mod` with `src`, `build.gradle`, `gradle.properties`, `settings.gradle`, `GUIDE.md` and `PASTE_INTO_GITHUB_build.yml`.
+4. On the empty repository page, click the link **"uploading an existing file"**.
+5. Open the unzipped `curses-mod` folder. Select **everything inside it** (the `src` folder and all the files) and **drag it all** into the GitHub page. Wait until every file finishes uploading.
+   - Drag the *contents* of the folder, not the folder itself. After upload, the list on GitHub should show `src` and `build.gradle` at the top level.
+6. Scroll down and click the green **Commit changes** button. The build is not set up yet, so nothing runs.
+
+---
+
+## Part 3 – Add the build instructions (about 3 minutes)
+
+I cannot ship the hidden `.github` folder reliably through a web upload, so you create that one file by hand.
+
+1. On your repository page, click **Add file → Create new file**.
+2. In the file name box type exactly: `.github/workflows/build.yml`
+   - When you type each `/`, GitHub turns the part before it into a folder. This is correct.
+3. Open `PASTE_INTO_GITHUB_build.yml` from the unzipped folder in Notepad (or any text editor), select all, copy it.
+4. Paste it into the big text box on GitHub.
+5. Click **Commit changes…** (green button) → **Commit changes**.
+
+This commit starts the first build automatically.
+
+---
+
+## Part 4 – Download your mod file (about 5 minutes of waiting)
+
+1. Click the **Actions** tab at the top of your repository.
+2. You will see a run called **Build mod**. A yellow circle means it is working. Wait about 3–6 minutes (the first time is slowest).
+3. When the circle turns into a **green check**, click the run's name.
+4. Scroll to the bottom to the **Artifacts** section and click **curses-mod-jar**. A ZIP downloads.
+5. Unzip it. Inside is `curses-1.0.0.jar`. That is your mod.
+   - If you see two jars, use the one **without** `-sources` in the name.
+
+If you see a **red X** instead, go to **Part 5**.
+
+---
+
+## Part 5 – If the build fails (red X)
+
+1. Click the red run → click the red **Build** step → scroll to the lines marked in red or containing `error:` or `FAILED`.
+2. Select the red text around it (about 30 lines is plenty), copy it, and paste it to me. Say it is the Curses mod build.
+3. I will send back a fixed file. To apply it: on GitHub open the file → click the pencil icon → paste the new content → **Commit changes**. The build restarts by itself and you repeat Part 4.
+
+---
+
+## Part 6 – Install and test
+
+1. Copy `curses-1.0.0.jar` into the same **mods** folder as Fabric API.
+2. Start Minecraft with the **fabric-loader-1.21.4** profile.
+   - **Important:** do **not** also install the earlier datapack ZIP. The mod already contains it.
+3. Create a **new test world** (Creative mode is fine, cheats ON).
+4. Run `/function curses:ten_hearts`. You should see the red "Heart Recovery" bar and 10 hearts.
+5. Test the damage cap. Switch to **Survival** (`/gamemode survival`), then:
+   - `/damage @s 1` → you should lose exactly **1 heart**.
+   - `/damage @s 100` → you should lose exactly **1 heart** and stay alive.
+6. Wait 60 seconds without damage: you should get one heart back, and the bar fills as it goes.
+7. When you are below 5 hearts you should become fast and weak (Heartbeat).
+8. `/function curses:none` turns everything off again.
+
+If the game crashes at startup, find `.minecraft/logs/latest.log`, copy the part near the word `Exception` or `Mixin`, and paste it to me.
+
+---
+
+## Using it on a server
+
+Put the mod jar **and** Fabric API in the server's `mods` folder. Players do **not** need the mod to join (they only need it for singleplayer). Figura is client-side only and is installed separately by each player.
+
+---
+
+## What changed compared with the datapack
+
+| | Datapack only | This mod |
+|---|---|---|
+| Each hit = exactly 1 heart | Fixed after the hit (tiny flicker) | Fixed before health drops |
+| A 20+ damage hit at full health | Kills you | Takes exactly 1 heart |
+| Everything else (healing timer, boss bar, hunger, Heartbeat, scoreboards, commands) | Yes | Same, unchanged |
+
+Scoreboard names for Figura are the same as in the datapack README: `th_active`, `th_health`, `th_maxhealth`, `th_timer`, `th_secs`, `th_progress`, `th_heartbeat`. Remember that scores only reach clients when an objective is shown in a display slot (`/scoreboard objectives setdisplay list th_health`).
+
+## Remaining limitations
+
+- Void damage and `/kill` still kill you on purpose.
+- A hit that lands during the short "invulnerable" flash after another hit can count as a second full heart if it was stronger than the first.
+- Absorption hearts (golden apples etc.) absorb part of the 1 heart before health is touched.
+- All other healing is cancelled (potions, golden apples, natural regeneration). Natural regeneration may flicker slightly. `/gamerule naturalRegeneration false` removes that if you are alone.
+- Not compiled or tested by me (see the top of this guide).
+- The commands are still `/function curses:ten_hearts` and `/function curses:none`. A friendlier `/curses ...` command is a possible next step once this version builds.

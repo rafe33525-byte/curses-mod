@@ -1,0 +1,37 @@
+package dev.curses.mixin;
+
+import dev.curses.CursesMod;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.registry.tag.DamageTypeTags;
+import net.minecraft.server.network.ServerPlayerEntity;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/**
+ * Ten Hearts: every damage event that reaches a cursed player deals exactly 2 health (1 heart).
+ * This runs on the final damage number (after armor and effects), before health is reduced.
+ */
+@Mixin(LivingEntity.class)
+public abstract class LivingEntityMixin {
+
+    @Inject(method = "modifyAppliedDamage", at = @At("RETURN"), cancellable = true)
+    private void curses$capDamageToOneHeart(DamageSource source, float amount, CallbackInfoReturnable<Float> cir) {
+        if (!((Object) this instanceof ServerPlayerEntity player)) {
+            return;
+        }
+        if (!player.getCommandTags().contains(CursesMod.TEN_HEARTS_TAG)) {
+            return;
+        }
+        // Void and /kill must still kill.
+        if (source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            return;
+        }
+        if (amount <= 0.0f) {
+            return;
+        }
+        cir.setReturnValue(2.0f);
+    }
+}

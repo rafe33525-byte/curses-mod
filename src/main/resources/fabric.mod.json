@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "curses",
+  "version": "${version}",
+  "name": "Curses",
+  "description": "Curse system. Currently contains the Ten Hearts curse.",
+  "authors": [],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.curses.CursesMod"]
+  },
+  "mixins": ["curses.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
