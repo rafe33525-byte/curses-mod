@@ -8,9 +8,16 @@
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["dev.curses.CursesMod"]
+    "main": [
+      "dev.curses.CursesMod"
+    ],
+    "client": [
+      "dev.curses.CursesClient"
+    ]
   },
-  "mixins": ["curses.mixins.json"],
+  "mixins": [
+    "curses.mixins.json"
+  ],
   "depends": {
     "fabricloader": ">=0.16.0",
     "minecraft": "~1.21.4",

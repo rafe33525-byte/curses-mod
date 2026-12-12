@@ -1,5 +1,8 @@
 scoreboard players set @s th_active 0
 tag @s remove curses_ten_hearts
+tag @s remove curses_beam_request
+execute if score @s th_charge matches 1.. run function curses:ten_hearts/beam_cancel
+scoreboard players set @s th_charge 0
 execute if score @s th_heartbeat matches 1 run function curses:ten_hearts/heartbeat_off
 execute if score @s th_strength matches 1 run function curses:ten_hearts/strength_off
 # Restore the previous max health

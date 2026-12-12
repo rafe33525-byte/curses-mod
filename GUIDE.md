@@ -130,3 +130,16 @@ Scoreboard names for Figura are the same as in the datapack README: `th_active`,
 
 - **1.0.1:** Healing is now blocked at the source for Ten Hearts players only (natural regeneration with full hunger, potions, golden apples). Only the curse's own 30-second heal works. Other players are not affected.
 - **1.0.2:** Healing takes **30 seconds** instead of 60. Speed II + Weakness I now start at **3 hearts or less**. **Strength I** is given at **8 hearts or more**. New scoreboard `th_strength` (1 = Strength active).
+- **1.0.3:** **Healing fixed:** it now restores exactly **1 heart** (it was giving 2). **New: Cursed Beam.** Hold a **stick** and right-click: a purple "Cursed Beam" bar fills for 3 seconds, then a beam shoots 30 blocks in the direction you are looking. It deals **14 damage (7 hearts)** to everything it touches and **costs you 1 heart**. It cannot start (or is cancelled) if you have 1 heart or less. A solid block stops the beam. It only works for players with Ten Hearts active.
+
+## Cursed Beam – how to use and test
+
+1. `/function curses:ten_hearts`
+2. Hold **nothing** in either hand (empty main hand and empty off hand), look at the air (not a block or mob), and **right-click**.
+3. A pink "Cursed Beam" bar fills for about 3 seconds, then a pink beam fires 30 blocks, deals 14 damage (7 hearts) and costs you 1 heart.
+4. Test on a mob: `/summon zombie ~ ~ ~5`, then aim at it.
+5. Heal test: after damage, wait 30 seconds. You should get back exactly **1** heart.
+
+**Important:** Minecraft sends nothing to the server when you right-click with an empty hand, so the mod now also has a small **client part**. Everyone who uses the beam must have this mod installed on their own game (singleplayer is automatic). On a server, the mod must be on the server **and** on the players who use the beam. Right-clicking a block, a mob or a chest with an empty hand does **not** fire the beam.
+
+- **1.0.4:** Beam is now **pink** and is fired with an **empty hand only** (the stick no longer works). The mod now has a client part for this.

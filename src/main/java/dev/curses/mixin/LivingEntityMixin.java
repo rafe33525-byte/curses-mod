@@ -8,6 +8,7 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.Set;
@@ -49,5 +50,20 @@ public abstract class LivingEntityMixin {
         if (tags.contains(CursesMod.TEN_HEARTS_TAG) && !tags.contains(CursesMod.ALLOW_HEAL_TAG)) {
             ci.cancel();
         }
+    }
+
+    /**
+     * Ten Hearts: the curse's own heal may restore at most 2 health (1 heart).
+     * (Instant Health normally heals 4, which was giving 2 hearts.)
+     */
+    @ModifyVariable(method = "heal", at = @At("HEAD"), argsOnly = true)
+    private float curses$capHealToOneHeart(float amount) {
+        if ((Object) this instanceof ServerPlayerEntity player) {
+            Set<String> tags = player.getCommandTags();
+            if (tags.contains(CursesMod.TEN_HEARTS_TAG) && tags.contains(CursesMod.ALLOW_HEAL_TAG)) {
+                return Math.min(amount, 2.0f);
+            }
+        }
+        return amount;
     }
 }

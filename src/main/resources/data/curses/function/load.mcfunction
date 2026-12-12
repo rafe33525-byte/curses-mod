@@ -22,12 +22,15 @@ scoreboard objectives add th_id dummy
 scoreboard objectives add th_tick dummy
 scoreboard objectives add th_dirty dummy
 scoreboard objectives add th_t1 dummy
+scoreboard objectives add th_charge dummy
+scoreboard objectives add th_beamv dummy
 scoreboard objectives add th_deaths deathCount
 scoreboard objectives add th_leave minecraft.custom:minecraft.leave_game
 
 # ---- constants ----
 scoreboard objectives add th_const dummy
 scoreboard players set #2 th_const 2
+scoreboard players set #3 th_const 3
 scoreboard players set #6 th_const 6
 scoreboard players set #20 th_const 20
 scoreboard players set #100 th_const 100

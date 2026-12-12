@@ -3,6 +3,8 @@ execute store result score @s th_prevmax run attribute @s minecraft:max_health b
 execute unless score @s th_id matches 1.. run function curses:internal/assign_id
 scoreboard players set @s th_active 1
 tag @s add curses_ten_hearts
+tag @s remove curses_beam_request
+scoreboard players set @s th_charge 0
 scoreboard players set @s th_timer 0
 scoreboard players set @s th_allow 0
 tag @s remove curses_allow_heal
