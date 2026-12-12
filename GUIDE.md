@@ -82,7 +82,7 @@ If you see a **red X** instead, go to **Part 5**.
 5. Test the damage cap. Switch to **Survival** (`/gamemode survival`), then:
    - `/damage @s 1` → you should lose exactly **1 heart**.
    - `/damage @s 100` → you should lose exactly **1 heart** and stay alive.
-6. Wait 30 seconds without damage: you should get one heart back, and the bar fills as it goes.
+6. Wait 15 seconds without damage: you should get one heart back, and the bar fills as it goes.
 7. At 3 hearts or less you should become fast and weak. At 8 hearts or more you should get Strength.
 8. `/function curses:none` turns everything off again.
 
@@ -139,7 +139,7 @@ Scoreboard names for Figura are the same as in the datapack README: `th_active`,
 3. A red bar (no name) fills for **1.5 seconds** while you move slower. **If you let go before it is full, it cancels** (nothing is spent). If you keep holding until it is full, a salmon-pink beam fires 30 blocks, deals 14 damage (7 hearts) and costs you 1 heart.
 4. To fire again you have to release and press again.
 5. Test on a mob: `/summon zombie ~ ~ ~5`, then aim at it.
-6. Heal test: after damage, wait 30 seconds. You should get back exactly **1** heart.
+6. Heal test: after damage, wait 15 seconds. You should get back exactly **1** heart.
 
 **Important:** Minecraft sends nothing to the server when you right-click with an empty hand, so the mod now also has a small **client part**. Everyone who uses the beam must have this mod installed on their own game (singleplayer is automatic). On a server, the mod must be on the server **and** on the players who use the beam. Right-clicking a block, a mob or a chest with an empty hand does **not** fire the beam.
 
@@ -147,3 +147,6 @@ Scoreboard names for Figura are the same as in the datapack README: `th_active`,
 - **1.0.5:** Beam is now **red** (same red as the hearts). You must **hold** right-click for the whole 3 seconds and letting go cancels it. You move slower (Slowness I) while charging.
 - **1.0.6:** Charge time is now **1.5 seconds**. The charge bar has **no name**. The beam is a slightly more **salmon** red.
 - **1.0.7:** Beam colour changed to **salmon pink**.
+- **1.0.8:** Healing now takes **15 seconds**. The healing bar and the beam charge bar are now **salmon pink** (the mod redraws Minecraft's *yellow* boss-bar colour, which vanilla doesn't use, so it applies automatically). The "Heart Recovery" title is salmon pink too.
+
+**About the bar colour:** it is drawn by me and not previewed in the game. If it looks too light, too dark or the edges look odd, tell me what to change. Any other mod or server that uses a *yellow* boss bar will show this pink instead.
