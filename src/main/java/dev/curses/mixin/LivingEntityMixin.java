@@ -8,7 +8,9 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import java.util.Set;
 
 /**
  * Ten Hearts: every damage event that reaches a cursed player deals exactly 2 health (1 heart).
@@ -33,5 +35,19 @@ public abstract class LivingEntityMixin {
             return;
         }
         cir.setReturnValue(2.0f);
+    }
+    /**
+     * Ten Hearts: no healing except the curse's own 60-second heal.
+     * This stops natural regeneration (full hunger), potions, golden apples, etc. for cursed players only.
+     */
+    @Inject(method = "heal", at = @At("HEAD"), cancellable = true)
+    private void curses$blockHealing(float amount, CallbackInfo ci) {
+        if (!((Object) this instanceof ServerPlayerEntity player)) {
+            return;
+        }
+        Set<String> tags = player.getCommandTags();
+        if (tags.contains(CursesMod.TEN_HEARTS_TAG) && !tags.contains(CursesMod.ALLOW_HEAL_TAG)) {
+            ci.cancel();
+        }
     }
 }

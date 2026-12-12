@@ -16,5 +16,6 @@ scoreboard players set @s th_health 0
 scoreboard players set @s th_maxhealth 0
 scoreboard players set @s th_heartbeat 0
 scoreboard players set @s th_allow 0
+tag @s remove curses_allow_heal
 scoreboard players set @s th_allowt 0
 tellraw @s [{"text":"[Curses] ","color":"dark_red"},{"text":"Ten Hearts removed.","color":"gray"}]

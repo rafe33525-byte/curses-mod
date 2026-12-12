@@ -57,7 +57,7 @@ This commit starts the first build automatically.
 2. You will see a run called **Build mod**. A yellow circle means it is working. Wait about 3–6 minutes (the first time is slowest).
 3. When the circle turns into a **green check**, click the run's name.
 4. Scroll to the bottom to the **Artifacts** section and click **curses-mod-jar**. A ZIP downloads.
-5. Unzip it. Inside is `curses-1.0.0.jar`. That is your mod.
+5. Unzip it. Inside is `curses-1.0.x.jar`. That is your mod.
    - If you see two jars, use the one **without** `-sources` in the name.
 
 If you see a **red X** instead, go to **Part 5**.
@@ -74,7 +74,7 @@ If you see a **red X** instead, go to **Part 5**.
 
 ## Part 6 – Install and test
 
-1. Copy `curses-1.0.0.jar` into the same **mods** folder as Fabric API.
+1. Copy `curses-1.0.x.jar` into the same **mods** folder as Fabric API.
 2. Start Minecraft with the **fabric-loader-1.21.4** profile.
    - **Important:** do **not** also install the earlier datapack ZIP. The mod already contains it.
 3. Create a **new test world** (Creative mode is fine, cheats ON).
@@ -114,3 +114,18 @@ Scoreboard names for Figura are the same as in the datapack README: `th_active`,
 - All other healing is cancelled (potions, golden apples, natural regeneration). Natural regeneration may flicker slightly. `/gamerule naturalRegeneration false` removes that if you are alone.
 - Not compiled or tested by me (see the top of this guide).
 - The commands are still `/function curses:ten_hearts` and `/function curses:none`. A friendlier `/curses ...` command is a possible next step once this version builds.
+
+---
+
+## Updating to a newer version (what you do when I send a new ZIP)
+
+1. Unzip the new `CursesMod_1.21.4_source.zip`.
+2. On your GitHub repository click **Add file → Upload files**.
+3. Drag the **contents** of the unzipped folder in again (the `src` folder and all files). Files with the same name are replaced.
+4. Click **Commit changes**. The build starts by itself. Do **not** re-create the `.github` build file; it is already there.
+5. When the **Actions** run is green, download the new `curses-mod-jar` and unzip it.
+6. In your `mods` folder **delete the old `curses-....jar`** (two copies of the mod crash the game), then add the new one.
+
+## Change log
+
+- **1.0.1:** Healing is now blocked at the source for Ten Hearts players only (natural regeneration with full hunger, potions, golden apples). Only the curse's own 60-second heal works. Other players are not affected.

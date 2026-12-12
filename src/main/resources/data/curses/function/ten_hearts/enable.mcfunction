@@ -5,6 +5,7 @@ scoreboard players set @s th_active 1
 tag @s add curses_ten_hearts
 scoreboard players set @s th_timer 0
 scoreboard players set @s th_allow 0
+tag @s remove curses_allow_heal
 scoreboard players set @s th_allowt 0
 scoreboard players set @s th_heartbeat 0
 scoreboard players set @s th_deaths 0
