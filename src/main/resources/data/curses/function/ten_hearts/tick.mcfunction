@@ -17,6 +17,7 @@ execute if score @s th_tick matches 20.. run function curses:ten_hearts/upkeep
 execute if score @s th_tick matches 10 run function curses:ten_hearts/feed
 
 # 3) Recovery timer, Heartbeat, scoreboards, boss bar
+execute if score @s th_nogain matches 1.. run function curses:ten_hearts/nogain
 execute if score @s th_dealt matches 1.. run function curses:ten_hearts/soul_gain
 function curses:ten_hearts/recovery
 function curses:ten_hearts/focus
@@ -28,4 +29,3 @@ tag @s remove curses_beam_hold
 execute if entity @s[tag=curses_beam_request] run function curses:ten_hearts/beam_request
 execute if score @s th_charge matches 1.. run function curses:ten_hearts/beam_charge
 function curses:ten_hearts/bar_tick
-function curses:ten_hearts/aura

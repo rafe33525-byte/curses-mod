@@ -25,6 +25,8 @@ scoreboard objectives add th_dirty dummy
 scoreboard objectives add th_t1 dummy
 scoreboard objectives add th_charge dummy
 scoreboard objectives add th_crouch dummy
+scoreboard objectives add th_nogain dummy
+scoreboard objectives add th_hv dummy
 scoreboard objectives add th_focus dummy
 scoreboard objectives add th_dealt minecraft.custom:minecraft.damage_dealt
 scoreboard objectives add th_sneak minecraft.custom:minecraft.sneak_time

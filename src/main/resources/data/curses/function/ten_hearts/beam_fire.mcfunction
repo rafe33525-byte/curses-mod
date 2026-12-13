@@ -10,3 +10,4 @@ scoreboard players set #beam th_const 120
 execute anchored eyes positioned ^ ^ ^ anchored feet run function curses:ten_hearts/beam_step
 tag @s remove curses_beam_self
 scoreboard players set @s th_dealt 0
+scoreboard players set @s th_nogain 3

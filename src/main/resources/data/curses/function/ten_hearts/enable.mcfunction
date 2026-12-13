@@ -7,6 +7,7 @@ tag @s remove curses_beam_request
 scoreboard players set @s th_charge 0
 scoreboard players set @s th_timer 0
 scoreboard players set @s th_dealt 0
+scoreboard players set @s th_nogain 0
 scoreboard players set @s th_sneak 0
 scoreboard players set @s th_crouch 0
 scoreboard players set @s th_focus 0
