@@ -14,6 +14,7 @@ execute store result storage curses:ten_hearts bar.id int 1 run scoreboard playe
 function curses:ten_hearts/bar_remove with storage curses:ten_hearts bar
 # Clear state and exposed scoreboards
 scoreboard players set @s th_timer 0
+scoreboard players set @s th_ready 0
 scoreboard players set @s th_secs 0
 scoreboard players set @s th_progress 0
 scoreboard players set @s th_health 0

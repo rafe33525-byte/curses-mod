@@ -1,5 +1,4 @@
 # Health went down since last tick = the player was hurt. Force the loss to be exactly 1 heart (200 = 2 hp x100).
-scoreboard players set @s th_timer 0
 scoreboard players set @s th_allow 0
 tag @s remove curses_allow_heal
 scoreboard players set @s th_allowt 0

@@ -82,7 +82,7 @@ If you see a **red X** instead, go to **Part 5**.
 5. Test the damage cap. Switch to **Survival** (`/gamemode survival`), then:
    - `/damage @s 1` → you should lose exactly **1 heart**.
    - `/damage @s 100` → you should lose exactly **1 heart** and stay alive.
-6. Wait 15 seconds without damage: you should get one heart back, and the bar fills as it goes.
+6. Healing: see **How healing works** below.
 7. At 3 hearts or less you should become fast and weak. At 8 hearts or more you should get Strength.
 8. `/function curses:none` turns everything off again.
 
@@ -151,3 +151,18 @@ Scoreboard names for Figura are the same as in the datapack README: `th_active`,
 
 **About the bar colour:** it is drawn by me and not previewed in the game. If it looks too light, too dark or the edges look odd, tell me what to change. Any other mod or server that uses a *yellow* boss bar will show this pink instead.
 - **1.0.9:** **Hunger bar:** actions no longer use up hunger for Ten Hearts players, and the bar is topped up to full twice a second, so it stays full. The **healing bar** now looks exactly like the beam bar (no title, same segments, same salmon pink). A small salmon-pink **particle aura** surrounds Ten Hearts players.
+
+## How healing works (since 1.1.0, inspired by Hollow Knight)
+
+- The bar at the top is your **soul bar**. It has 9 parts, one per heart. It refills **very slowly by itself**: 45 seconds per part, so a full bar takes 405 seconds.
+- When it is full **nothing happens by itself**. Hearts are never given back automatically.
+- **Hold Shift (crouch) for 1.5 seconds** to spend one part of the bar and heal **1 heart**. Keep holding to do it again. It needs at least 1 part in the bar and you must be missing health.
+- **Hitting things fills the bar:** each heart of damage you deal fills one part (half a heart of damage fills half a part). Taking damage does **not** empty the bar.
+- The Cursed Beam does **not** refill the bar (I throw away what it counts).
+- Crouching shows swirling particles; they get stronger while a heal is charging.
+
+**How to test:** run `/function curses:ten_hearts`, take damage (`/damage @s 4`), crouch for 1.5 seconds. Nothing should happen because the bar is empty at the start. Hit a mob with your fist/sword until the top bar fills a bit, then crouch again. You should get 1 heart back every 1.5 seconds while you hold Shift, until the bar runs out.
+
+**Scoreboards (Figura):** `th_timer` is now the soul bar in ticks (0-8100), `th_secs` in seconds (0-405), `th_progress` in percent, and the new `th_ready` is how many hearts the bar can heal right now (0-9).
+
+- **1.1.0:** Healing reworked as above. The beam is **denser**. Everything is a little **redder** (beam, aura, bar colour) but still pink. Known limit: Minecraft has no 9-notch boss bar, so the soul bar is smooth. Damage dealt by projectiles may or may not count (melee counts); I can't test which.

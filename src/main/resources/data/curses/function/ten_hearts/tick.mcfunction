@@ -17,7 +17,9 @@ execute if score @s th_tick matches 20.. run function curses:ten_hearts/upkeep
 execute if score @s th_tick matches 10 run function curses:ten_hearts/feed
 
 # 3) Recovery timer, Heartbeat, scoreboards, boss bar
+execute if score @s th_dealt matches 1.. run function curses:ten_hearts/soul_gain
 function curses:ten_hearts/recovery
+function curses:ten_hearts/focus
 execute unless score @s th_allow matches 1.. run function curses:ten_hearts/heartbeat
 execute unless score @s th_allow matches 1.. run function curses:ten_hearts/expose
 # 4) Cursed Beam (right-click a stick)

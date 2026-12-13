@@ -5,7 +5,8 @@ function curses:ten_hearts/beam_bar_remove with storage curses:ten_hearts beam
 execute unless entity @s[gamemode=creative] run damage @s 2 minecraft:generic_kill
 tag @s add curses_beam_self
 playsound minecraft:entity.warden.sonic_boom player @a ~ ~ ~ 2 1
-# 60 steps x 0.5 block = 30 blocks long
-scoreboard players set #beam th_const 60
+# 120 steps x 0.25 block = 30 blocks long
+scoreboard players set #beam th_const 120
 execute anchored eyes positioned ^ ^ ^ anchored feet run function curses:ten_hearts/beam_step
 tag @s remove curses_beam_self
+scoreboard players set @s th_dealt 0

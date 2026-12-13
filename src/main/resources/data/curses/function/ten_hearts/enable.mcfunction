@@ -6,6 +6,10 @@ tag @s add curses_ten_hearts
 tag @s remove curses_beam_request
 scoreboard players set @s th_charge 0
 scoreboard players set @s th_timer 0
+scoreboard players set @s th_dealt 0
+scoreboard players set @s th_sneak 0
+scoreboard players set @s th_crouch 0
+scoreboard players set @s th_focus 0
 scoreboard players set @s th_allow 0
 tag @s remove curses_allow_heal
 scoreboard players set @s th_allowt 0
