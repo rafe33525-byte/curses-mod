@@ -136,7 +136,7 @@ Scoreboard names for Figura are the same as in the datapack README: `th_active`,
 
 1. `/function curses:ten_hearts`
 2. Hold **nothing** in either hand, look at the air (not a block or mob), and **press and HOLD right-click**.
-3. While you hold, a **pink bar fills over your XP bar** for 1.5 seconds and you **cannot move**. **If you let go before it is full, it cancels** (nothing is spent). If you keep holding, a salmon-pink beam fires 30 blocks, deals 14 damage (7 hearts) and costs you **2 hearts**.
+3. While you hold, a **pink bar fills over your XP bar** for 1.5 seconds and you **cannot move**. **If you let go before it is full, it cancels** (nothing is spent). If you keep holding, a salmon-pink beam fires up to **100 blocks**, deals 14 damage (7 hearts) and costs you **2 hearts**.
 4. You need **more than 2 hearts** to start a beam (you hear a "no" sound otherwise).
 5. To fire again you have to release and press again. You can't charge a beam and a heal at the same time.
 6. Test on a mob: `/summon zombie ~ ~ ~5`, then aim at it.
@@ -154,12 +154,12 @@ Scoreboard names for Figura are the same as in the datapack README: `th_active`,
 
 ## How healing works (Hollow Knight style)
 
-- Just above your normal hearts you see **nine small "soul" hearts**. Each fills from the bottom up.
-- They **never refill by themselves.** The only way to fill them is to **deal damage**: each heart of damage you deal fills one soul heart (half a heart of damage fills half a soul heart). Taking damage does not empty them.
+- Directly above your normal health bar you see **nine small "soul" hearts** (same width as the health bar; they move up a row if you wear armour). Each fills from the bottom up.
+- They **never refill by themselves.** The only way to fill them is to **deal damage**: **two hearts of damage you deal fill one soul heart** (so one heart of damage fills half a soul heart). Taking damage does not empty them.
 - **Hold Shift (crouch) for 1.5 seconds** to spend one full soul heart and heal **1 heart**. Keep holding to do it again. You must be missing health and have at least one full soul heart.
 - You **cannot move** while healing (you can let go of Shift to stop).
 - The Cursed Beam does **not** refill the soul hearts.
-- Crouching shows enchanting-table style particles; there are more while a heal is charging.
+- If you **can't heal** (no full soul heart, or full health) crouching is just normal crouching. When you can heal, crouching shows enchanting-table style particles and freezes you; there are more particles while the heal charges.
 
 **How to test:** run `/function curses:ten_hearts`, take damage (`/damage @s 4`), crouch for 1.5 seconds. Nothing should happen because the soul hearts start empty. Hit a mob until a soul heart fills, then crouch again. You should get 1 heart back every 1.5 seconds while you hold Shift, until the soul hearts run out.
 
@@ -173,3 +173,4 @@ Scoreboard names for Figura are the same as in the datapack README: `th_active`,
 
 **About the new HUD (please read):** the hearts and the beam bar are drawn with the *action bar* text line using custom pictures, so I can't see exactly where they land. They should sit just above your armour/health row and exactly over the XP bar, but they can be a few pixels off. If they are, tell me which way and by how many pixels, and I will nudge them. Also: other action-bar messages (for example a music disc "now playing") are replaced by this HUD, the "held item name" text can briefly overlap the hearts, and the XP *level number* stays visible. In Accessibility settings, keep **"Background for Chat Only"** on (it is on by default) or a dark box will appear behind the hearts.
 **Freezing:** movement is stopped by temporarily setting your walking speed and jump to zero. Creative-mode flying is not stopped, and knockback can still push you.
+- **1.2.1:** Soul hearts now fill at **half** the old rate (2 hearts of damage = 1 soul heart). Soul hearts are the **same width as your health bar** and sit **directly above it** (above the armour row if you wear armour). Crouching is normal crouching unless you can actually heal. The beam is **thinner** (bar and particles live shorter) and goes up to **100 blocks**.

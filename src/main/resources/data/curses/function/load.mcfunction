@@ -29,6 +29,7 @@ scoreboard objectives add th_nogain dummy
 scoreboard objectives add th_hv dummy
 scoreboard objectives add th_frozen dummy
 scoreboard objectives add th_cols dummy
+scoreboard objectives add th_armor dummy
 scoreboard objectives add th_focus dummy
 scoreboard objectives add th_dealt minecraft.custom:minecraft.damage_dealt
 scoreboard objectives add th_sneak minecraft.custom:minecraft.sneak_time
