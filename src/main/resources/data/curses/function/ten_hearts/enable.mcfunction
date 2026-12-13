@@ -26,7 +26,6 @@ function curses:ten_hearts/read_health
 function curses:ten_hearts/read_max
 scoreboard players operation @s th_last = @s th_cur
 function curses:ten_hearts/expose
-# Personal boss bar
-execute store result storage curses:ten_hearts bar.id int 1 run scoreboard players get @s th_id
-function curses:ten_hearts/bar_create with storage curses:ten_hearts bar
+function curses:ten_hearts/legacy_cleanup
+function curses:ten_hearts/freeze_off
 tellraw @s [{"text":"[Curses] ","color":"dark_red"},{"text":"Ten Hearts activated.","color":"gray"}]

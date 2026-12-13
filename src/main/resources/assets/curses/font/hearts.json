@@ -3,7 +3,7 @@
     {
       "type": "bitmap",
       "file": "curses:font/hearts.png",
-      "ascent": 8,
+      "ascent": -6,
       "height": 9,
       "chars": [
         "\ue000\ue001\ue002\ue003\ue004\ue005\ue006\ue007\ue008\ue009"

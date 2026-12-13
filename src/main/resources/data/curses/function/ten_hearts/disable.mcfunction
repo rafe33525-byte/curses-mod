@@ -9,9 +9,10 @@ execute if score @s th_strength matches 1 run function curses:ten_hearts/strengt
 execute unless score @s th_prevmax matches 1.. run scoreboard players set @s th_prevmax 2000
 execute store result storage curses:ten_hearts tmp.hp double 0.01 run scoreboard players get @s th_prevmax
 function curses:ten_hearts/macro_set_base with storage curses:ten_hearts tmp
-# Remove the boss bar
-execute store result storage curses:ten_hearts bar.id int 1 run scoreboard players get @s th_id
-function curses:ten_hearts/bar_remove with storage curses:ten_hearts bar
+# Remove the HUD and any old boss bars, let the player move again
+title @s actionbar {"text":""}
+function curses:ten_hearts/legacy_cleanup
+function curses:ten_hearts/freeze_off
 # Clear state and exposed scoreboards
 scoreboard players set @s th_timer 0
 scoreboard players set @s th_ready 0

@@ -16,16 +16,25 @@ scoreboard players add @s th_tick 1
 execute if score @s th_tick matches 20.. run function curses:ten_hearts/upkeep
 execute if score @s th_tick matches 10 run function curses:ten_hearts/feed
 
-# 3) Recovery timer, Heartbeat, scoreboards, boss bar
+# 3) Soul hearts (only filled by damage you deal), crouch-heal, Heartbeat, scoreboards
 execute if score @s th_nogain matches 1.. run function curses:ten_hearts/nogain
 execute if score @s th_dealt matches 1.. run function curses:ten_hearts/soul_gain
-function curses:ten_hearts/recovery
 function curses:ten_hearts/focus
 execute unless score @s th_allow matches 1.. run function curses:ten_hearts/heartbeat
 execute unless score @s th_allow matches 1.. run function curses:ten_hearts/expose
-# 4) Cursed Beam (right-click a stick)
+
+# 4) Cursed Beam (hold right-click with empty hands)
 execute if entity @s[tag=curses_beam_hold] run scoreboard players set @s th_hold 4
 tag @s remove curses_beam_hold
 execute if entity @s[tag=curses_beam_request] run function curses:ten_hearts/beam_request
 execute if score @s th_charge matches 1.. run function curses:ten_hearts/beam_charge
+
+# 5) Can't move while healing or charging the beam
+scoreboard players set @s th_t1 0
+execute if score @s th_focus matches 1.. run scoreboard players set @s th_t1 1
+execute if score @s th_charge matches 1.. run scoreboard players set @s th_t1 1
+execute if score @s th_t1 matches 1 unless score @s th_frozen matches 1 run function curses:ten_hearts/freeze_on
+execute unless score @s th_t1 matches 1 if score @s th_frozen matches 1 run function curses:ten_hearts/freeze_off
+
+# 6) HUD (hearts above your health, beam bar over the XP bar)
 function curses:ten_hearts/bar_tick

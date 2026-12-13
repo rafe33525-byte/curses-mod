@@ -27,6 +27,8 @@ scoreboard objectives add th_charge dummy
 scoreboard objectives add th_crouch dummy
 scoreboard objectives add th_nogain dummy
 scoreboard objectives add th_hv dummy
+scoreboard objectives add th_frozen dummy
+scoreboard objectives add th_cols dummy
 scoreboard objectives add th_focus dummy
 scoreboard objectives add th_dealt minecraft.custom:minecraft.damage_dealt
 scoreboard objectives add th_sneak minecraft.custom:minecraft.sneak_time
@@ -40,7 +42,9 @@ scoreboard objectives add th_const dummy
 scoreboard players set #2 th_const 2
 scoreboard players set #3 th_const 3
 scoreboard players set #4 th_const 4
+scoreboard players set #30 th_const 30
 scoreboard players set #45 th_const 45
+scoreboard players set #182 th_const 182
 scoreboard players set #81 th_const 81
 scoreboard players set #900 th_const 900
 scoreboard players set #6 th_const 6

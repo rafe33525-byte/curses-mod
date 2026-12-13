@@ -1,5 +1,5 @@
-# Works out how full each of the 9 hearts is (0-9 pixel rows) and stores one glyph per heart.
-# 900 soul = 1 heart = 45 seconds. Each pixel row = 100 soul.
+# Works out how full each of the 9 soul hearts is (0-9 pixel rows) and stores one glyph per heart.
+# 900 soul = 1 heart. Each pixel row = 100 soul.
 # heart 1
 scoreboard players operation @s th_hv = @s th_timer
 execute if score @s th_hv matches ..-1 run scoreboard players set @s th_hv 0

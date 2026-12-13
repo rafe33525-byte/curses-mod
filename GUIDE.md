@@ -136,10 +136,10 @@ Scoreboard names for Figura are the same as in the datapack README: `th_active`,
 
 1. `/function curses:ten_hearts`
 2. Hold **nothing** in either hand, look at the air (not a block or mob), and **press and HOLD right-click**.
-3. A red bar (no name) fills for **1.5 seconds** while you move slower. **If you let go before it is full, it cancels** (nothing is spent). If you keep holding until it is full, a salmon-pink beam fires 30 blocks, deals 14 damage (7 hearts) and costs you 1 heart.
-4. To fire again you have to release and press again.
-5. Test on a mob: `/summon zombie ~ ~ ~5`, then aim at it.
-6. Heal test: after damage, wait 15 seconds. You should get back exactly **1** heart.
+3. While you hold, a **pink bar fills over your XP bar** for 1.5 seconds and you **cannot move**. **If you let go before it is full, it cancels** (nothing is spent). If you keep holding, a salmon-pink beam fires 30 blocks, deals 14 damage (7 hearts) and costs you **2 hearts**.
+4. You need **more than 2 hearts** to start a beam (you hear a "no" sound otherwise).
+5. To fire again you have to release and press again. You can't charge a beam and a heal at the same time.
+6. Test on a mob: `/summon zombie ~ ~ ~5`, then aim at it.
 
 **Important:** Minecraft sends nothing to the server when you right-click with an empty hand, so the mod now also has a small **client part**. Everyone who uses the beam must have this mod installed on their own game (singleplayer is automatic). On a server, the mod must be on the server **and** on the players who use the beam. Right-clicking a block, a mob or a chest with an empty hand does **not** fire the beam.
 
@@ -152,16 +152,16 @@ Scoreboard names for Figura are the same as in the datapack README: `th_active`,
 **About the bar colour:** it is drawn by me and not previewed in the game. If it looks too light, too dark or the edges look odd, tell me what to change. Any other mod or server that uses a *yellow* boss bar will show this pink instead.
 - **1.0.9:** **Hunger bar:** actions no longer use up hunger for Ten Hearts players, and the bar is topped up to full twice a second, so it stays full. The **healing bar** now looks exactly like the beam bar (no title, same segments, same salmon pink). A small salmon-pink **particle aura** surrounds Ten Hearts players.
 
-## How healing works (since 1.1.0, inspired by Hollow Knight)
+## How healing works (Hollow Knight style)
 
-- The bar at the top is your **soul bar**. It is shown as **nine hearts** in a row (the mod draws them with its own little heart pictures). Each heart fills from the bottom up; one full heart = 45 seconds of refill. It refills **very slowly by itself**: 45 seconds per part, so a full bar takes 405 seconds.
-- When it is full **nothing happens by itself**. Hearts are never given back automatically.
-- **Hold Shift (crouch) for 1.5 seconds** to spend one part of the bar and heal **1 heart**. Keep holding to do it again. It needs at least 1 part in the bar and you must be missing health.
-- **Hitting things fills the bar:** each heart of damage you deal fills one part (half a heart of damage fills half a part). Taking damage does **not** empty the bar.
-- The Cursed Beam does **not** refill the bar (I throw away what it counts).
+- Just above your normal hearts you see **nine small "soul" hearts**. Each fills from the bottom up.
+- They **never refill by themselves.** The only way to fill them is to **deal damage**: each heart of damage you deal fills one soul heart (half a heart of damage fills half a soul heart). Taking damage does not empty them.
+- **Hold Shift (crouch) for 1.5 seconds** to spend one full soul heart and heal **1 heart**. Keep holding to do it again. You must be missing health and have at least one full soul heart.
+- You **cannot move** while healing (you can let go of Shift to stop).
+- The Cursed Beam does **not** refill the soul hearts.
 - Crouching shows enchanting-table style particles; there are more while a heal is charging.
 
-**How to test:** run `/function curses:ten_hearts`, take damage (`/damage @s 4`), crouch for 1.5 seconds. Nothing should happen because the bar is empty at the start. Hit a mob with your fist/sword until the top bar fills a bit, then crouch again. You should get 1 heart back every 1.5 seconds while you hold Shift, until the bar runs out.
+**How to test:** run `/function curses:ten_hearts`, take damage (`/damage @s 4`), crouch for 1.5 seconds. Nothing should happen because the soul hearts start empty. Hit a mob until a soul heart fills, then crouch again. You should get 1 heart back every 1.5 seconds while you hold Shift, until the soul hearts run out.
 
 **Scoreboards (Figura):** `th_timer` is now the soul bar in ticks (0-8100), `th_secs` in seconds (0-405), `th_progress` in percent, and the new `th_ready` is how many hearts the bar can heal right now (0-9).
 
@@ -169,3 +169,7 @@ Scoreboard names for Figura are the same as in the datapack README: `th_active`,
 - **1.1.1:** The top bar is now **nine hearts** that fill one by one (45 seconds each). You can no longer charge a **beam and a heal at the same time** (whichever starts first blocks the other). The passive aura and the pink crouch particles are **removed**; the enchanting particles stay. The beam can never refill the bar (anything counted for 3 ticks after a beam is thrown away).
 
 **About the hearts:** they are drawn by me, they use the hidden *blue* boss-bar colour (made invisible so only the hearts show), and I have not seen them in the game. If they look too big, too small, or the colours are off, tell me. Any other mod or server that uses a blue boss bar would show it invisible.
+- **1.2.0:** The soul hearts **no longer refill by themselves**. The beam costs **2 hearts**. The soul hearts are now drawn **just above your health bar** (no longer at the top). The beam bar is drawn **over the XP bar** (pink) and only while charging. You **can't move** while healing or charging the beam. The old boss bars are gone.
+
+**About the new HUD (please read):** the hearts and the beam bar are drawn with the *action bar* text line using custom pictures, so I can't see exactly where they land. They should sit just above your armour/health row and exactly over the XP bar, but they can be a few pixels off. If they are, tell me which way and by how many pixels, and I will nudge them. Also: other action-bar messages (for example a music disc "now playing") are replaced by this HUD, the "held item name" text can briefly overlap the hearts, and the XP *level number* stays visible. In Accessibility settings, keep **"Background for Chat Only"** on (it is on by default) or a dark box will appear behind the hearts.
+**Freezing:** movement is stopped by temporarily setting your walking speed and jump to zero. Creative-mode flying is not stopped, and knockback can still push you.
